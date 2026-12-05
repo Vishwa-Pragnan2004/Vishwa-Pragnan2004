@@ -1,27 +1,37 @@
-### Hi, I'm Pasunuti Vishwa Pragnan 👋
+<div align="center">
 
-**Computer Science & Data Science Engineer** | **AI Systems, Neural Compilers & Applied ML**  
-📍 Hyderabad, India | 🎓 B.Tech CSE (Data Science), MRCET (JNTUH) — First Class with Distinction (8.23 CGPA) | GATE DA Qualified
+# Hey, I'm Vishwa 👋
+### Turning C ASTs into Neural Networks, Old Phones into Linux Servers, and Caffeine into Hackathon Prototypes.
 
-I build end-to-end machine learning pipelines, differentiable neural architectures, and full-stack AI applications—moving from AST-level compiler experiments and behavioral threat detection to rapid hackathon prototypes.
+[![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
+[![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
+[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
 
----
-
-#### 🚀 Featured Engineering Work
-- **[Neural Bit-Compiler & Neural VM (NP01)](https://github.com/Vishwa-Pragnan2004)** — Experimental deep learning compiler converting C Abstract Syntax Trees into graph representations processed via Graph Attention Networks, Hierarchical Transformer Decoders, and differentiable Neural ALUs.
-- **[Insider Threat Behavioral Intelligence System](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System)** — Machine learning behavioral anomaly and threat detection pipeline trained and packaged on the CERT Insider Threat dataset (r4.2).
-- **[Pharm-AI-Nexus](https://github.com/Vishwa-Pragnan2004)** — Multi-agent AI healthcare prototype engineered during the 36-hour Google Agentathon (GDG Hyderabad).
-- **[Food Freshness Vision Classifier](https://github.com/Vishwa-Pragnan2004)** — Convolutional Neural Network image classification pipeline built in PyTorch for automated perishable quality assessment.
+</div>
 
 ---
 
-#### 🛠️ Core Stack
-- **AI / ML & Data:** Python, PyTorch, Scikit-Learn, Graph Attention Networks, Transformers, Kaggle
-- **Backend & Web:** FastAPI, React, Vite, REST APIs
-- **Systems & Infra:** Linux, Git, SSH/SFTP, Tailscale, Self-Hosted Edge Servers
+### ⚡ What I'm Actually Building
+
+I like pushing models past standard `model.fit()` tutorials—whether that means teaching neural networks to execute code, catching insider threats in enterprise logs, or shipping full-stack AI apps on 36-hour hackathon sleep schedules.
+
+* 🧠 **[Neural Bit-Compiler & Neural VM (NP01)](https://github.com/Vishwa-Pragnan2004)**  
+  *Can a neural network act like a compiler?* Feeding C Abstract Syntax Trees into Graph Attention Networks, Hierarchical Transformer Decoders, and differentiable Neural ALUs to see how far neural execution can go.
+* 🛡️ **[Insider Threat Behavioral Intelligence](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System)**  
+  Hunting subtle behavioral anomalies inside the CERT Insider Threat (`r4.2`) dataset—packaged into a production-ready detection pipeline.
+* 💊 **[Pharm-AI-Nexus](https://github.com/Vishwa-Pragnan2004)**  
+  Built during the 36-hour Google Agentathon (GDG Hyderabad). Multi-agent AI workflows engineered under heavy caffeine and tight deadlines.
+* 🍎 **[Food Freshness Vision Classifier](https://github.com/Vishwa-Pragnan2004)**  
+  Custom PyTorch CNN trained to spot spoiled produce before your fridge does.
 
 ---
 
-#### 🏆 Highlights
-- **GATE 2026 (Data Science & AI):** Qualified
-- **Hackathons & CTFs:** Built production-ready AI prototypes across GDG Hyderabad Agentathon, Blend360 AI for Good, React Hyderabad Buildathon, Cardano IndiaCodex'26, and cybersecurity CTFs.
+### 🛠️ My Playground & Stack
+
+```python
+vishwa = {
+    "deep_learning": ["PyTorch", "Graph Attention Networks", "Transformers", "CNNs"],
+    "ship_fast":     ["FastAPI", "React", "Vite", "Python"],
+    "tinkering":     ["Linux", "Termux Home-Labs", "Tailscale", "SSH/SFTP", "Multimeters 🔧"],
+    "philosophy":    "Clean code > bloated abstractions. Zero useless comments."
+}
