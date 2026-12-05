@@ -1,11 +1,13 @@
 <div align="center">
 
-# Hey, I'm Vishwa 👋
-### Building AI Threat Detectors, Predictive Health Systems, and Full-Stack TypeScript Apps.
+<!-- Animated Typing Header SVG -->
+<a href="https://github.com/Vishwa-Pragnan2004">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=90&lines=Hey%2C+I'm+Vishwa+%F0%9F%91%8B;AI+Threat+Detectors+%7C+Predictive+Health+%7C+TypeScript+Apps" alt="Typing SVG" />
+</a>
 
-[![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
-[![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
-[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
+[![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
+[![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
+[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
 
 </div>
 
@@ -13,24 +15,45 @@
 
 ### ⚡ What I'm Actually Building
 
-I build end-to-end systems where machine learning meets real-world workflows—from behavioral threat intelligence and RAG customer support to full-stack TypeScript platforms shipped on tight hackathon clocks.
+<details open>
+<summary><b>🛡️ AI Security & Applied ML (Click to collapse/expand)</b></summary>
+<br>
 
-* 🛡️ **[Insider Threat Behavioral Intelligence System](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System)** `Python`  
-  Hunting subtle behavioral anomalies inside the CERT Insider Threat (`r4.2`) dataset—packaged into a reproducible threat detection pipeline.
-* 🩺 **[HealthForecast AI](https://github.com/Vishwa-Pragnan2004/-HealthForecast-AI-Hospital-Readmission-Prediction-Patient-Risk-Intelligence-System)** `Python`  
-  Hospital readmission prediction and patient risk intelligence platform built for proactive clinical decision support.
-* 💊 **[Pharm-AI-Nexus](https://github.com/Vishwa-Pragnan2004/Pharm-AI-Nexus)** `TypeScript`  
-  Multi-agent AI healthcare prototype built during the 36-hour Google Agentathon (GDG Hyderabad).
-* 📒 **[KhataFlow](https://github.com/Vishwa-Pragnan2004/KhataFlow)** `TypeScript`  
-  Clean, modern ledger and cash-flow management web application built for fast daily tracking.
-* 🧪 **[Mock-forge](https://github.com/Vishwa-Pragnan2004/Mock-forge)** `TypeScript`  
-  Developer utility for generating and testing mock APIs and structured test data without boilerplate.
-* 🍎 **[Food Freshness Monitoring Platform](https://github.com/Vishwa-Pragnan2004/Food-Freshness-Monitoring-Platform)** `Python`  
-  PyTorch CNN computer vision system engineered to classify produce freshness and flag spoilage early.
+* **[Insider Threat Behavioral Intelligence System](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System)** `Python`  
+  Behavioral anomaly detection trained on the CERT Insider Threat (`r4.2`) dataset to flag high-risk enterprise activity before exfiltration happens.
+* **[AI-firewall-for-servers](https://github.com/Vishwa-Pragnan2004/AI-firewall-for-servers)** `Security`  
+  Intelligent request-filtering and anomaly defense layer built to protect backend servers.
+* **[Rag-based-customer-care-AI](https://github.com/Vishwa-Pragnan2004/Rag-based-customer-care-AI)** `Python`  
+  Retrieval-Augmented Generation assistant grounding responses directly in domain knowledge bases.
+
+</details>
+
+<details open>
+<summary><b>🩺 Healthcare & Computer Vision AI</b></summary>
+<br>
+
+* **[HealthForecast AI](https://github.com/Vishwa-Pragnan2004/-HealthForecast-AI-Hospital-Readmission-Prediction-Patient-Risk-Intelligence-System)** `Python`  
+  Hospital readmission prediction and patient risk intelligence platform built for proactive clinical triage.
+* **[Pharm-AI-Nexus](https://github.com/Vishwa-Pragnan2004/Pharm-AI-Nexus)** `TypeScript`  
+  Multi-agent AI healthcare prototype shipped during the 36-hour Google Agentathon (GDG Hyderabad).
+* **[Food Freshness Monitoring Platform](https://github.com/Vishwa-Pragnan2004/Food-Freshness-Monitoring-Platform)** `Python`  
+  PyTorch CNN vision pipeline engineered to classify produce freshness and detect early spoilage.
+
+</details>
+
+<details>
+<summary><b>🚀 Full-Stack TypeScript Products & Dev Tools (Click to expand)</b></summary>
+<br>
+
+* **[KhataFlow](https://github.com/Vishwa-Pragnan2004/KhataFlow)** `TypeScript` — Clean ledger and cash-flow management web application for fast daily tracking.
+* **[Mock-forge](https://github.com/Vishwa-Pragnan2004/Mock-forge)** `TypeScript` — Developer tool for spinning up mock APIs and structured test payloads without boilerplate.
+* **[flight-tracker-with-api](https://github.com/Vishwa-Pragnan2004/flight-tracker-with-api)** `Python` — Real-time aviation telemetry tracker powered by live flight APIs.
+
+</details>
 
 ---
 
-### 🛠️ My Playground & Stack
+### 🛠️ Interactive Stack & Playground
 
 ```python
 vishwa = {
