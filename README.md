@@ -1,66 +1,69 @@
 <div align="center">
 
-<!-- Animated Typing Header SVG -->
-<div align="center">
+<!-- keep your Typing SVG + badges here -->
 
-<a href="https://github.com/Vishwa-Pragnan2004">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=1800&pause=150&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=false&width=900&height=85&lines=Hey%2C+I'm+Vishwa+%F0%9F%91%8B;AI+Threat+Detectors+%7C+Predictive+Health+%7C+Python+%26+PyTorch" alt="Typing SVG" />
-</a>
-
-[![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
-[![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
-[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](YOUR_LINKEDIN_URL)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR_EMAIL)
+![Profile Views](https://komarev.com/ghpvc/?username=Vishwa-Pragnan2004&style=for-the-badge&color=38BDF8)
 
 </div>
-</div>
+
 ---
 
-### ⚡ What I'm Actually Building
+### 🛠️ Tech Stack
 
-<details open>
-<summary><b>🛡️ AI Security & Applied ML (Click to collapse/expand)</b></summary>
-<br>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,ts,react,vite,fastapi,linux,git&perline=9" />
+</p>
 
-* **[Insider Threat Behavioral Intelligence System](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System)** `Python`  
-  Behavioral anomaly detection trained on the CERT Insider Threat (`r4.2`) dataset to flag high-risk enterprise activity before exfiltration happens.
-* **[AI-firewall-for-servers](https://github.com/Vishwa-Pragnan2004/AI-firewall-for-servers)** `Security`  
-  Intelligent request-filtering and anomaly defense layer built to protect backend servers.
-* **[Rag-based-customer-care-AI](https://github.com/Vishwa-Pragnan2004/Rag-based-customer-care-AI)** `Python`  
-  Retrieval-Augmented Generation assistant grounding responses directly in domain knowledge bases.
+---
 
-</details>
+### 📊 GitHub Stats
 
-<details open>
-<summary><b>🩺 Healthcare & Computer Vision AI</b></summary>
-<br>
+<p align="center">
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=Vishwa-Pragnan2004&show_icons=true&theme=tokyonight&hide_border=true" />
+  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Vishwa-Pragnan2004&layout=compact&theme=tokyonight&hide_border=true" />
+</p>
 
-* **[HealthForecast AI](https://github.com/Vishwa-Pragnan2004/-HealthForecast-AI-Hospital-Readmission-Prediction-Patient-Risk-Intelligence-System)** `Python`  
-  Hospital readmission prediction and patient risk intelligence platform built for proactive clinical triage.
-* **[Pharm-AI-Nexus](https://github.com/Vishwa-Pragnan2004/Pharm-AI-Nexus)** `TypeScript`  
-  Multi-agent AI healthcare prototype shipped during the 36-hour Google Agentathon (GDG Hyderabad).
-* **[Food Freshness Monitoring Platform](https://github.com/Vishwa-Pragnan2004/Food-Freshness-Monitoring-Platform)** `Python`  
-  PyTorch CNN vision pipeline engineered to classify produce freshness and detect early spoilage.
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Vishwa-Pragnan2004&theme=tokyo-night&hide_border=true" />
+</p>
 
+---
+
+### 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Vishwa-Pragnan2004/Vishwa-Pragnan2004/output/github-snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/Vishwa-Pragnan2004/Vishwa-Pragnan2004/output/github-snake.svg" />
+  </picture>
+</p>
+
+---
+
+### 🚀 Featured Projects
+
+<details>
+<summary><b>🛡️ Insider Threat Behavioral Intelligence System</b></summary>
+
+![demo](./assets/insider-threat.gif)
+
+Behavioral anomaly detection on the CERT r4.2 dataset.
+**Stack:** `Python` `Scikit-Learn` · [Repo](https://github.com/Vishwa-Pragnan2004/Insider-Threat-Behavioral-Intelligence-System) · [Live demo](#)
 </details>
 
 <details>
-<summary><b>🚀 Full-Stack TypeScript Products & Dev Tools (Click to expand)</b></summary>
-<br>
+<summary><b>💊 Pharm-AI-Nexus</b> — Google Agentathon, GDG Hyderabad</summary>
 
-* **[KhataFlow](https://github.com/Vishwa-Pragnan2004/KhataFlow)** `TypeScript` — Clean ledger and cash-flow management web application for fast daily tracking.
-* **[Mock-forge](https://github.com/Vishwa-Pragnan2004/Mock-forge)** `TypeScript` — Developer tool for spinning up mock APIs and structured test payloads without boilerplate.
-* **[flight-tracker-with-api](https://github.com/Vishwa-Pragnan2004/flight-tracker-with-api)** `Python` — Real-time aviation telemetry tracker powered by live flight APIs.
+![demo](./assets/pharm-ai.gif)
 
+Multi-agent AI healthcare prototype built in 36 hours.
+**Stack:** `TypeScript` · [Repo](https://github.com/Vishwa-Pragnan2004/Pharm-AI-Nexus) · [Live demo](#)
 </details>
+
+(repeat for the other projects)
 
 ---
 
-### 🛠️ Interactive Stack & Playground
-
-```python
-vishwa = {
-    "ai_and_ml":   ["PyTorch", "Scikit-Learn", "RAG Pipelines", "Transformers", "CNNs"],
-    "full_stack":  ["TypeScript", "React", "Vite", "FastAPI", "Python"],
-    "infra_lab":   ["Linux", "Termux Home-Labs", "Tailscale", "SSH/SFTP", "Multimeters 🔧"],
-    "philosophy":  "Clean code > bloated abstractions. Zero useless comments."
-}
+<p align="center"><i>Clean code > bloated abstractions.</i></p>
