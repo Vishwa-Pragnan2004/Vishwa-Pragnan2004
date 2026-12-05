@@ -1,8 +1,10 @@
 <div align="center">
 
 <!-- Animated Typing Header SVG -->
+<div align="center">
+
 <a href="https://github.com/Vishwa-Pragnan2004">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=750&height=90&lines=Hey%2C+I'm+Vishwa+%F0%9F%91%8B;AI+Threat+Detectors+%7C+Predictive+Health+%7C+TypeScript+Apps" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=1800&pause=150&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=false&width=900&height=85&lines=Hey%2C+I'm+Vishwa+%F0%9F%91%8B;AI+Threat+Detectors+%7C+Predictive+Health+%7C+Python+%26+PyTorch" alt="Typing SVG" />
 </a>
 
 [![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
