@@ -5,7 +5,7 @@
 
 [![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
 [![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
-[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
+[![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-0969DA?style=flat-square)](https://github.com/Vishwa-Pragnan2004)
 
 </div>
 
