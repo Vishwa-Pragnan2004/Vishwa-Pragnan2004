@@ -12,7 +12,7 @@
 [![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=for-the-badge)](https://github.com/Vishwa-Pragnan2004)
 
 </div>
-
+</div>
 ---
 
 ### ⚡ What I'm Actually Building
