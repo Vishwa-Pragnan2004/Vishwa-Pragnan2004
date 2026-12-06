@@ -6,12 +6,12 @@
 
 <p align="center"><img src="assets/about.svg" alt="About" width="100%"></p>
 
-<p align="center"><img src="assets/stats.svg" alt="Commits, pull requests, stars and best streak" width="100%"></p>
-
 <p align="center"><img src="assets/projects.svg" alt="Projects" width="100%"></p>
+
+<p align="center"><img src="assets/meme.svg" alt="Rotating pixel-art programming memes" width="100%"></p>
 
 <p align="center"><img src="assets/activity.svg" alt="Contribution activity: a spaceship flies across the grid and lights up my active days" width="100%"></p>
 
 <p align="center">
-  <a href="[YOUR_LINKEDIN_URL](https://www.linkedin.com/in/vishwa-pragnan-pasunuti/)">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:vishwapragnanpasunuti@gmail.com">Email</a>
+  <a href="YOUR_LINKEDIN_URL">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:YOUR_EMAIL">Email</a>
 </p>
