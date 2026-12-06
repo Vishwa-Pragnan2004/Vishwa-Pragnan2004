@@ -4,8 +4,8 @@
 Builds five SVG cards from live GitHub data and writes them to ./assets:
   header.svg    pixel desk scene (monitor scrolls latest commits, a book per language)
   about.svg     name, tagline, follower/repo/star counts, avatar
-  stats.svg     commits, pull requests, stars, best streak
   projects.svg  pinned repositories
+  meme.svg      four original pixel-art memes that cross-fade
   activity.svg  contribution grid with a spaceship that lights up active days
 
 Usage:
@@ -35,8 +35,8 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 
 # Leave empty for the automatic "<Language> developer. Working on <repo> right now."
 TAGLINE = ""
-PROJECT_COUNT = 4      # how many pinned repos to show (max 6)
-ACTIVITY_WEEKS = 40    # how many weeks the activity grid shows
+PROJECT_COUNT = 6      # shows your pinned repos automatically (GitHub allows at most 6)
+ACTIVITY_WEEKS = 51    # how many weeks the activity grid shows
 
 # ---------------------------------------------------------------- palette
 CARD = "#0f1a24"
@@ -95,6 +95,15 @@ _FONT_SRC = {
     ">": "#..../.#.../..#../...#./..#../.#.../#....",
     "/": "....#/....#/...#./..#../.#.../#..../#....",
     "?": ".###./#...#/....#/...#./..#../...../..#..",
+    "!": "..#../..#../..#../..#../..#../...../..#..",
+    ",": "...../...../...../...../..#../..#../.#...",
+    "'": "..#../..#../.#.../...../...../...../.....",
+    "(": "...#./..#../.#.../.#.../.#.../..#../...#.",
+    ")": ".#.../..#../...#./...#./...#./..#../.#...",
+    "=": "...../...../#####/...../#####/...../.....",
+    "+": "...../..#../..#../#####/..#../..#../.....",
+    "%": "##..#/##.#./...#./..#../.#.../.#.##/#..##",
+    "*": "...../#.#.#/.###./#####/.###./#.#.#/.....",
     " ": "...../...../...../...../...../...../.....",
 }
 FONT = {k: v.split("/") for k, v in _FONT_SRC.items()}
@@ -112,7 +121,7 @@ def ptext_width(s, px):
     return len(s) * 6 * px - px
 
 
-def ptext(x, y, s, px, fill, anchor="start"):
+def ptext(x, y, s, px, fill, anchor="start", stroke=None, sw=0):
     """Draw text with the 5x7 pixel font as one <path>."""
     s = s.upper()
     adv = 6 * px
@@ -136,7 +145,8 @@ def ptext(x, y, s, px, fill, anchor="start"):
                     c = c2
                 else:
                     c += 1
-    return '<path d="%s" fill="%s"/>' % ("".join(segs), fill)
+    extra = ' stroke="%s" stroke-width="%g" stroke-linejoin="round" paint-order="stroke"' % (stroke, sw) if stroke else ""
+    return '<path d="%s" fill="%s"%s/>' % ("".join(segs), fill, extra)
 
 
 # ---------------------------------------------------------------- data
@@ -553,20 +563,6 @@ def about(d):
     return "".join(o)
 
 
-# ---------------------------------------------------------------- stats row
-def stats(d):
-    W, H = 900, 118
-    o = [card_open(W, H, "Stats")]
-    items = [("COMMITS", str(d["commits"])), ("PULL REQS", str(d["prs"])),
-             ("STARS", str(d["stars"])), ("BEST STREAK", "%dD" % d["best"])]
-    for i, (label, value) in enumerate(items):
-        x = 36 + i * (W - 72) / 4
-        o.append(ptext(x, 26, value, 5, TEXT))
-        o.append('<text x="%g" y="92" font-family="%s" font-size="13" letter-spacing="1.5" fill="%s">%s</text>' % (x, MONO, MUTED, label))
-    o.append("</svg>")
-    return "".join(o)
-
-
 # ---------------------------------------------------------------- projects
 def projects(d):
     items = d["projects"]
@@ -620,9 +616,9 @@ def ship_markup():
     parts = []
     # engine flame (flickers) sits behind the ship
     parts.append('<g><animate attributeName="opacity" values="1;.35;1" dur=".3s" repeatCount="indefinite"/>'
-                 '<rect x="-12" y="9" width="6" height="3" fill="#ffd84a"/><rect x="-6" y="9" width="6" height="3" fill="#ff9f1c"/></g>')
+                 '<rect x="42" y="9" width="6" height="3" fill="#ffd84a"/><rect x="36" y="9" width="6" height="3" fill="#ff9f1c"/></g>')
     for r, row in enumerate(SHIP):
-        for c, ch in enumerate(row):
+        for c, ch in enumerate(row[::-1]):
             if ch != ".":
                 parts.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s"/>' % (c * s, r * s, s, s, SHIP_COLORS[ch]))
     return "".join(parts)
@@ -634,7 +630,7 @@ def activity(d):
     cs, pitch = 13, 16
     x0, y0 = 36, 100
     grid_w = n * pitch
-    W, H = 900, 290
+    W, H = 900, 272
     DUR = 16
     o = [card_open(W, H, "Activity")]
     o.append(ptext(36, 28, "> ACTIVITY", 2, GREEN))
@@ -642,20 +638,21 @@ def activity(d):
     # twinkling stars behind the grid
     rnd = random.Random(7)
     o.append('<g shape-rendering="crispEdges">')
-    for _ in range(36):
-        sx, sy = rnd.randint(30, x0 + grid_w + 10), rnd.randint(46, 262)
+    for _ in range(44):
+        sx, sy = rnd.randint(30, W - 30), rnd.randint(46, H - 10)
         o.append('<rect x="%d" y="%d" width="2" height="2" fill="#c7d7ee" opacity=".2">'
                  '<animate attributeName="opacity" values=".15;.85;.15" dur="%.1fs" begin="%.1fs" repeatCount="indefinite"/></rect>'
                  % (sx, sy, rnd.uniform(2, 5), rnd.uniform(0, 4)))
     o.append("</g>")
 
-    # ship travels left->right between 5% and 75% of the loop; a cell lights up as the ship passes over it
+    # The ship flies right -> left between 5% and 75% of the loop and a cell lights up as the ship passes over it.
     ship_w = len(SHIP[0]) * 3
-    tx0, tx1 = x0 - 58, x0 + grid_w + 22
-    c0, c1 = tx0 + ship_w / 2, tx1 + ship_w / 2
+    tx_start = x0 + grid_w + 22      # just right of the grid
+    tx_end = x0 - 58                 # just left of the grid
+    c_start, c_end = tx_start + ship_w / 2, tx_end + ship_w / 2
 
     def t_for(cx):
-        return 0.05 + 0.70 * (cx - c0) / (c1 - c0)
+        return 0.05 + 0.70 * (c_start - cx) / (c_start - c_end)
 
     o.append('<g shape-rendering="crispEdges">')
     for ci, week in enumerate(weeks):
@@ -688,26 +685,182 @@ def activity(d):
     # the ship
     o.append('<g shape-rendering="crispEdges"><g>'
              '<animateTransform attributeName="transform" type="translate" values="%d 62;%d 62;%d 62;%d 62;%d 62" keyTimes="0;0.05;0.75;0.82;1" dur="%ds" repeatCount="indefinite"/>'
-             % (tx0, tx0, tx1, W + 20, W + 20, DUR))
+             % (tx_start, tx_start, tx_end, -90, -90, DUR))
     o.append('<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.4s" repeatCount="indefinite"/>%s</g></g></g>' % ship_markup())
 
     # legend
-    lx = x0
-    ly = H - 28
+    lx, ly = x0, H - 28
     o.append('<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s">LESS</text>' % (lx, ly + 9, MONO, DIM))
     for i, c in enumerate(LEVELS):
         o.append('<rect x="%d" y="%d" width="11" height="11" rx="2" fill="%s"/>' % (lx + 36 + i * 15, ly, c))
     o.append('<text x="%d" y="%d" font-family="%s" font-size="10" fill="%s">MORE</text>' % (lx + 36 + 5 * 15 + 4, ly + 9, MONO, DIM))
+    o.append("</svg>")
+    return "".join(o)
 
-    # right-hand panel
-    px_ = 730
-    blocks = [("CURRENT STREAK", "%d day%s" % (d["cur"], "" if d["cur"] == 1 else "s")),
-              ("BEST STREAK", "%d day%s" % (d["best"], "" if d["best"] == 1 else "s")),
-              ("CONTRIBUTIONS", "%d" % d["total"])]
-    for i, (label, value) in enumerate(blocks):
-        y = 92 + i * 56
-        o.append('<text x="%d" y="%d" font-family="%s" font-size="11" letter-spacing="1.5" fill="%s">%s</text>' % (px_, y, MONO, DIM, label))
-        o.append('<text x="%d" y="%d" font-family="%s" font-size="%d" font-weight="700" fill="%s">%s</text>' % (px_, y + 26, MONO, 22, TEXT, esc(value)))
+
+# ---------------------------------------------------------------- memes
+# Four original pixel-art memes that cross-fade on a 24 s loop.
+MEME_DUR = 24
+MEME_N = 4
+FADE = 0.02
+MEME_CAPTIONS = [
+    ("IT WORKS ON MY MACHINE", "THEN WE'LL SHIP YOUR MACHINE"),
+    ("TRAIN LOSS: GOING DOWN", "VAL LOSS: LOL NO"),
+    ("ME: ADDS ONE SMALL FIX", "50 NEW ERRORS APPEAR"),
+    ("PUSHING TO MAIN ON FRIDAY", "WEEKEND PLANS: CANCELLED"),
+]
+FLAME = [
+    ".....R.....", ".....R.....", "....RR.....", "....RRR..R.", "...RRRR..R.",
+    "...RROR.RR.", "..RRROORRR.", "..RROOOORR.", ".RRROOYOORR", ".RROOYYYOOR",
+    ".RROOYYYOOR", ".RROOOYOOOR", "..RROOOOORR", "...RRRRRRR.",
+]
+FLAME_COLORS = {"R": "#e63946", "O": "#ff9f1c", "Y": "#ffe066"}
+
+
+def _kt(*vals):
+    return ";".join("%.4f" % v for v in vals)
+
+
+def _span(i):
+    """Start/end of panel i on the 0..1 loop clock (kept strictly inside 0..1)."""
+    s = i / MEME_N + (0.001 if i == 0 else 0.0)
+    e = (i + 1) / MEME_N - (0.001 if i == MEME_N - 1 else 0.0)
+    return s, e
+
+
+def _rect(o, x, y, w, h, c, extra=""):
+    o.append('<rect x="%g" y="%g" width="%g" height="%g" fill="%s"%s/>' % (x, y, w, h, c, extra))
+
+
+def _art_laptop(cx):
+    o = ['<g shape-rendering="crispEdges">']
+    _rect(o, cx - 170, 112, 150, 100, "#2b3142")
+    _rect(o, cx - 162, 120, 134, 84, "#0f2a1d")
+    o.append('<g><animate attributeName="opacity" values="1;.55;1" dur="1.6s" repeatCount="indefinite"/>')
+    for c, r in [(0, 4), (1, 5), (2, 6), (3, 5), (4, 4), (5, 3), (6, 2), (7, 1)]:
+        _rect(o, cx - 146 + c * 12, 122 + r * 10, 12, 14, "#4ade80")
+    o.append("</g>")
+    _rect(o, cx - 182, 212, 174, 8, "#3a4156")
+    _rect(o, cx - 110, 212, 30, 3, "#232838")
+    _rect(o, cx - 2, 164, 26, 8, "#e6edf3")
+    o.append('<polygon points="%g,152 %g,184 %g,168" fill="#e6edf3"/>' % (cx + 22, cx + 22, cx + 44))
+    _rect(o, cx + 60, 120, 120, 100, "#a8743a")
+    for y in (120, 152, 186, 216):
+        _rect(o, cx + 60, y, 120, 4, "#7e5426")
+    _rect(o, cx + 60, 120, 4, 100, "#7e5426")
+    _rect(o, cx + 176, 120, 4, 100, "#7e5426")
+    _rect(o, cx + 110, 120, 20, 100, "#e8d7a8")
+    _rect(o, cx + 130, 164, 46, 16, "#f4efe0")
+    o.append(ptext(cx + 133, 169, "FRAGILE", 1, "#c0392b"))
+    o.append("</g>")
+    return "".join(o)
+
+
+def _art_chart(cx, i):
+    s, _ = _span(i)
+    o = ['<g shape-rendering="crispEdges">']
+    x0, top, bottom = cx - 200, 104, 236
+    _rect(o, x0, top, 3, bottom - top, "#6b7f94")
+    _rect(o, x0, bottom - 3, 400, 3, "#6b7f94")
+
+    def train(t):
+        return bottom - 8 - 118 * (0.9 * math.exp(-t / 5) + 0.03)
+
+    def val(t):
+        return bottom - 8 - 118 * (0.5 * math.exp(-t / 4) + 0.22 + 0.0032 * max(0, t - 7) ** 2)
+
+    o.append('<clipPath id="clipchart"><rect x="%d" y="%d" width="0" height="%d">'
+             '<animate attributeName="width" values="0;0;400;400" keyTimes="%s" dur="%ds" repeatCount="indefinite"/></rect></clipPath>'
+             % (x0, top, bottom - top, _kt(0, s + 0.01, s + 0.13, 1), MEME_DUR))
+    o.append('<g clip-path="url(#clipchart)">')
+    for fn, color in ((train, "#4ade80"), (val, "#ff5d5d")):
+        seen = set()
+        t = 0.0
+        while t <= 19.0:
+            key = (round((x0 + 10 + t * 19) / 5) * 5, round(fn(t) / 5) * 5)
+            if key not in seen:
+                seen.add(key)
+                _rect(o, key[0], key[1], 5, 5, color)
+            t += 0.1
+    o.append("</g>")
+    o.append('<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="%s" dur="%ds" repeatCount="indefinite"/>'
+             % (_kt(0, s + 0.13, s + 0.14, 1), MEME_DUR))
+    xe = x0 + 10 + 19 * 19
+    o.append(ptext(xe + 10, train(19) - 12, "TRAIN", 2, "#4ade80"))
+    o.append(ptext(xe + 10, val(19) - 12, "VAL", 2, "#ff5d5d"))
+    o.append("</g></g>")
+    return "".join(o)
+
+
+def _art_errors(cx, i):
+    s, _ = _span(i)
+    o = []
+    wins = [(-230, 112), (-140, 134), (-50, 156), (40, 126), (130, 150)]
+    for j, (dx, y) in enumerate(wins):
+        x = cx + dx
+        ts = s + 0.02 + j * 0.035
+        o.append('<g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="%s" dur="%ds" repeatCount="indefinite"/>'
+                 % (_kt(0, ts, ts + 0.003, 1), MEME_DUR))
+        o.append('<g shape-rendering="crispEdges">')
+        _rect(o, x - 2, y - 2, 204, 96, "#2b3142")
+        _rect(o, x, y, 200, 92, "#e8e8ee")
+        _rect(o, x, y, 200, 20, "#d64545")
+        o.append(ptext(x + 8, y + 3, "ERROR", 2, "#ffffff"))
+        _rect(o, x + 176, y + 3, 14, 14, "#a02f2f")
+        o.append(ptext(x + 180, y + 6, "X", 1, "#ffffff"))
+        _rect(o, x + 12, y + 34, 150, 6, "#9aa5b4")
+        _rect(o, x + 12, y + 48, 120, 6, "#9aa5b4")
+        _rect(o, x + 12, y + 62, 170, 6, "#9aa5b4")
+        o.append("</g></g>")
+    return "".join(o)
+
+
+def _art_server(cx):
+    o = ['<g shape-rendering="crispEdges">']
+    for k, (dx, sc, dur) in enumerate(((-100, 7, 0.45), (-38, 8, 0.6), (30, 7, 0.5))):
+        w, h = 11 * sc, len(FLAME) * sc
+        o.append('<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="%gs" repeatCount="indefinite"/>'
+                 '<animate attributeName="opacity" values="1;.8;1" dur="%gs" repeatCount="indefinite"/>' % (dur, dur * 0.8))
+        for r, row in enumerate(FLAME):
+            for c, ch in enumerate(row):
+                if ch != ".":
+                    _rect(o, cx + dx + c * sc, 188 - h + r * sc, sc, sc, FLAME_COLORS[ch])
+        o.append("</g>")
+    _rect(o, cx - 96, 176, 192, 66, "#2b3142")
+    _rect(o, cx - 96, 176, 192, 4, "#3a4156")
+    for k in range(3):
+        y = 184 + k * 18
+        _rect(o, cx - 88, y, 176, 14, "#1a2030")
+        led = ["#ff5d5d", "#4ade80", "#ffd84a"][k]
+        o.append('<rect x="%g" y="%g" width="8" height="8" fill="%s"><animate attributeName="opacity" values="1;.2;1" dur="%gs" repeatCount="indefinite"/></rect>'
+                 % (cx + 72, y + 3, led, 0.5 + k * 0.3))
+    o.append(ptext(cx - 80, 188, "PROD", 1.5, "#e6edf3"))
+    o.append("</g>")
+    return "".join(o)
+
+
+def meme(d):
+    W, H = 900, 332
+    cx = W / 2
+    o = [card_open(W, H, "Meme")]
+    o.append(ptext(36, 28, "> MEMES", 2, GREEN))
+    arts = [_art_laptop(cx), _art_chart(cx, 1), _art_errors(cx, 2), _art_server(cx)]
+    for i in range(MEME_N):
+        s, e = _span(i)
+        top, bottom = MEME_CAPTIONS[i]
+        o.append('<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="%s" dur="%ds" repeatCount="indefinite"/>'
+                 % (_kt(0, s, s + FADE, e - FADE, e, 1), MEME_DUR))
+        o.append('<rect x="24" y="48" width="852" height="250" rx="8" fill="#0b1520" stroke="#24364a" stroke-width="2"/>')
+        o.append(arts[i])
+        o.append(ptext(cx, 62, top, 4, "#ffffff", anchor="middle", stroke="#000000", sw=8))
+        o.append(ptext(cx, 256, bottom, 4, "#ffffff", anchor="middle", stroke="#000000", sw=8))
+        o.append("</g>")
+    # page dots
+    for i in range(MEME_N):
+        s, e = _span(i)
+        o.append('<circle cx="%g" cy="%d" r="4" fill="#2a3b4d"><animate attributeName="fill" values="#2a3b4d;#2a3b4d;%s;%s;#2a3b4d;#2a3b4d" '
+                 'keyTimes="%s" dur="%ds" repeatCount="indefinite"/></circle>'
+                 % (cx - 30 + i * 20, H - 16, GREEN, GREEN, _kt(0, s, s + FADE, e - FADE, e, 1), MEME_DUR))
     o.append("</svg>")
     return "".join(o)
 
@@ -716,8 +869,8 @@ def activity(d):
 def main():
     d = mock() if MOCK else fetch_live()
     OUT.mkdir(exist_ok=True)
-    for name, fn in (("header", header), ("about", about), ("stats", stats),
-                     ("projects", projects), ("activity", activity)):
+    for name, fn in (("header", header), ("about", about),
+                     ("projects", projects), ("meme", meme), ("activity", activity)):
         (OUT / ("%s.svg" % name)).write_text(fn(d), encoding="utf-8")
         print("wrote assets/%s.svg" % name)
 
