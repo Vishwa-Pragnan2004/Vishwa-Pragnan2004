@@ -4,7 +4,7 @@
 
 ![Hyderabad](https://img.shields.io/badge/📍_Hyderabad-India-FF6B35?style=for-the-badge)
 ![GATE DA](https://img.shields.io/badge/🎯_GATE_2026-Data_Science_&_AI-2EA043?style=for-the-badge)
-![B.Tech CSE-DS](https://img.shields.io/badge/🎓_B.Tech_CSE_(DS)-8.23_CGPA-0969DA?style=for-the-badge)
+![B.Tech CSE-DS](https://img.shields.io/badge)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](YOUR_LINKEDIN_URL)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:YOUR_EMAIL)
